@@ -34,6 +34,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### macOS ###
+.DS_Store
+
 ### Java template
 # Compiled class file
 *.class
