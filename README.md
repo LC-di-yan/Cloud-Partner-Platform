@@ -30,6 +30,10 @@ src/main/java/com/yupi/springbootinit/
 ├── service/        # 业务逻辑层
 ├── job/            # 定时任务（ES 同步）
 ├── generate/       # 代码生成器
+├── exception/      # 业务异常与全局异常处理
+├── esdao/          # Elasticsearch 数据访问
+├── manager/        # 对象存储（COS）封装
+├── wxmp/           # 微信公众号消息处理
 └── utils/          # 工具类
 ```
 
@@ -98,14 +102,14 @@ docker run -p 8101:8101 cyq
 | `/api/user/register` | POST | 用户注册 |
 | `/api/user/login` | POST | 用户登录 |
 | `/api/user/logout` | POST | 用户注销 |
-| `/api/user/update` | PUT | 更新用户信息 |
-| `/api/user/search` | GET | 搜索用户（管理员） |
+| `/api/user/update` | POST | 更新用户信息（管理员） |
+| `/api/user/list/page` | POST | 分页查询用户（管理员） |
 | `/api/post/add` | POST | 发布帖子 |
 | `/api/post/delete` | POST | 删除帖子 |
-| `/api/post/update` | PUT | 编辑帖子 |
-| `/api/post/get` | GET | 获取帖子详情 |
-| `/api/post/list/page` | GET | 分页查询帖子 |
-| `/api/post/search/page` | GET | ES 搜索帖子 |
+| `/api/post/update` | POST | 更新帖子（管理员） |
+| `/api/post/get/vo` | GET | 获取帖子详情 |
+| `/api/post/list/page` | POST | 分页查询帖子 |
+| `/api/post/search/page/vo` | POST | ES 搜索帖子 |
 | `/api/post_thumb/` | POST | 点赞/取消点赞 |
 | `/api/post_favour/` | POST | 收藏/取消收藏 |
 
