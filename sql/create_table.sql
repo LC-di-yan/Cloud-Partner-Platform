@@ -23,6 +23,7 @@ create table if not exists user
     createTime   datetime     default CURRENT_TIMESTAMP not null comment '创建时间',
     updateTime   datetime     default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '更新时间',
     isDelete     tinyint      default 0                 not null comment '是否删除',
+    -- 索引：按微信开放平台 unionId 回查用户（开放平台登录场景）
     index idx_unionId (unionId)
 ) comment '用户' collate = utf8mb4_unicode_ci;
 
@@ -39,6 +40,7 @@ create table if not exists post
     createTime datetime default CURRENT_TIMESTAMP not null comment '创建时间',
     updateTime datetime default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '更新时间',
     isDelete   tinyint  default 0                 not null comment '是否删除',
+    -- 索引：按创建用户 id 检索该用户发布的帖子
     index idx_userId (userId)
 ) comment '帖子' collate = utf8mb4_unicode_ci;
 
@@ -50,7 +52,9 @@ create table if not exists post_thumb
     userId     bigint                             not null comment '创建用户 id',
     createTime datetime default CURRENT_TIMESTAMP not null comment '创建时间',
     updateTime datetime default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '更新时间',
+    -- 索引：按帖子 id 检索点赞记录
     index idx_postId (postId),
+    -- 索引：按点赞用户 id 检索该用户的点赞记录
     index idx_userId (userId)
 ) comment '帖子点赞';
 
@@ -62,6 +66,8 @@ create table if not exists post_favour
     userId     bigint                             not null comment '创建用户 id',
     createTime datetime default CURRENT_TIMESTAMP not null comment '创建时间',
     updateTime datetime default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '更新时间',
+    -- 索引：按帖子 id 检索收藏记录
     index idx_postId (postId),
+    -- 索引：按收藏用户 id 检索该用户的收藏记录
     index idx_userId (userId)
 ) comment '帖子收藏';
