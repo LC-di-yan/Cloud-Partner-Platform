@@ -22,7 +22,7 @@ public class PostQueryRequest extends PageRequest implements Serializable {
     private Long id;
 
     /**
-     * id
+     * 排除的帖子 id
      */
     private Long notId;
 
