@@ -108,7 +108,7 @@ docker run -p 8101:8101 cyq
 | `/api/post/delete` | POST | 删除帖子 |
 | `/api/post/update` | POST | 更新帖子（管理员） |
 | `/api/post/get/vo` | GET | 获取帖子详情 |
-| `/api/post/list/page` | POST | 分页查询帖子 |
+| `/api/post/list/page` | POST | 分页查询帖子（管理员） |
 | `/api/post/search/page/vo` | POST | ES 搜索帖子 |
 | `/api/post_thumb/` | POST | 点赞/取消点赞 |
 | `/api/post_favour/` | POST | 收藏/取消收藏 |
