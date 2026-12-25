@@ -23,7 +23,7 @@ public class ${upperDataKey}QueryRequest extends PageRequest implements Serializ
     private Long id;
 
     /**
-     * id
+     * 排除的帖子 id
      */
     private Long notId;
 
